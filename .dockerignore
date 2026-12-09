@@ -1,0 +1,7 @@
+**/node_modules
+**/dist
+**/dist-preview
+.env
+.pgdata
+backups
+preview

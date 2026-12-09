@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tree-950: #041c15;
+  --color-tree-900: #06281e;
+  --color-tree-800: #0b3d2e;
+  --color-tree-700: #125240;
+  --color-tree-600: #1a6b52;
+  --color-tree-500: #238a69;
+  --color-tree-200: #bcd9cc;
+  --color-tree-100: #dcebe4;
+  --color-tree-50: #eef5f1;
+  --color-gold-200: #f3e7c2;
+  --color-gold-300: #ebd79b;
+  --color-gold-400: #ddbf6c;
+  --color-gold-500: #c9a24b;
+  --color-gold-600: #a9833a;
+  --color-gold-700: #7d5f25;
+  --color-mist: #f4f5f2;
+  --color-ink: #14211c;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, ui-serif, Georgia, serif;
+  --shadow-card: 0 1px 2px rgb(6 40 30 / 0.05), 0 8px 24px -12px rgb(6 40 30 / 0.12);
+}
+
+html, body, #root { height: 100%; }
+body { background: var(--color-mist); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+/* ---------- Tema escuro (calibrado) ----------
+   Estratégia: inverter os tokens --color-* sob html.dark (as utilitárias text-ink/bg-tree-50/ring-black-x
+   já apontam para var(--color-*), então as telas invertem sem edição por componente). Para tokens de uso
+   duplo (mesma cor como fundo de botão E como texto), mantemos o token para o FUNDO e clareamos apenas as
+   classes `text-*` correspondentes, evitando botões/badges ilegíveis. */
+html.dark {
+  color-scheme: dark;
+  --color-black: #b7c4be;        /* black/x: linhas, anéis, divisores e hovers sutis viram claros no escuro */
+  --color-mist: #0a1512;         /* fundo da página */
+  --color-ink: #e8eee9;          /* texto principal */
+  /* escala verde — valores sólidos (bons como FUNDO de botões/painéis com texto branco) */
+  --color-tree-50: #182c22;      /* superfícies sutis / hovers / trilhos */
+  --color-tree-100: #1f3629;     /* chips / blocos */
+  --color-tree-200: #2c4b3c;     /* anéis / bordas suaves */
+  --color-tree-500: #2a9c74;
+  --color-tree-600: #1f885a;
+  --color-tree-700: #1a7049;
+  --color-tree-800: #176040;
+  --color-gold-200: #3a3119;     /* chip dourado claro → dourado escuro */
+  /* callouts/badges: superfícies coloridas claras → escuras (os textos pareados são clareados abaixo) */
+  --color-sky-50: #0e2030; --color-sky-100: #13314c; --color-sky-200: #1d4a6e;
+  --color-red-50: #2a1517; --color-red-100: #3a1b1e; --color-red-200: #55282c;
+  --color-amber-100: #3a2e12; --color-amber-200: #4a3a16;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.45), 0 10px 28px -14px rgb(0 0 0 / 0.65);
+}
+.dark .bg-white { background-color: #14271e; }                  /* cartões, inputs, modais, cabeçalhos */
+.dark .bg-black { background-color: #000; }                      /* leitores de QR/código em tela cheia */
+.dark .bg-black\/45 { background-color: rgb(0 0 0 / 0.5); }      /* pílulas sobre o vídeo da câmera */
+.dark .bg-\[\#eef0ec\], .dark .bg-\[\#f2f3f0\] { background-color: #0a1512; } /* fundos literais (admin / sheets) */
+/* Textos de destaque: clareados só como TEXTO (não afeta fundos de botões/badges com as mesmas cores). */
+.dark .text-tree-600, .dark .text-tree-700, .dark .text-tree-800 { color: #5cc89a; }
+.dark .text-gold-600, .dark .text-gold-700 { color: #d8b25f; }
+.dark .text-red-600, .dark .text-red-700, .dark .text-red-800 { color: #ff9b9b; }
+.dark .text-sky-800, .dark .text-sky-900 { color: #a9dbff; }
+.dark .text-amber-800, .dark .text-amber-900 { color: #f0c879; }
+.dark .scroll-thin::-webkit-scrollbar-thumb { background: #2a3a34; }
+button, [role="button"], a, select, summary { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--color-gold-500); outline-offset: 2px; }
+/* Itens de grid/flex podem encolher: tabelas largas rolam dentro do cartão, nunca a página. */
+.grid > *, .flex > * { min-width: 0; }
+.tabular { font-variant-numeric: tabular-nums; }
+.gold-text { background: linear-gradient(180deg, #f1dfa6 0%, #c9a24b 55%, #a9833a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gold-line { background: linear-gradient(90deg, transparent, #c9a24b 20%, #ebd79b 50%, #c9a24b 80%, transparent); height: 1px; }
+.hero-bg { background: radial-gradient(1200px 500px at 85% -10%, rgb(201 162 75 / 0.16), transparent 60%), radial-gradient(800px 400px at -10% 110%, rgb(35 138 105 / 0.28), transparent 60%), linear-gradient(160deg, #041c15 0%, #06281e 45%, #0b3d2e 100%); }
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+.anim-in { animation: fade-up 0.28s ease-out both; }
+.anim-pop { animation: pop 0.18s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .anim-in, .anim-pop { animation: none; } * { transition: none !important; } }
+.scroll-thin::-webkit-scrollbar { height: 6px; width: 6px; } .scroll-thin::-webkit-scrollbar-thumb { background: #c9d3ce; border-radius: 3px; }
+@media print { body * { visibility: hidden; } .print-area, .print-area * { visibility: visible; } .print-area { position: absolute; inset: 0; margin: 0; box-shadow: none; } .no-print { display: none !important; } }
